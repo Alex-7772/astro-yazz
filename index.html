@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>👾 Astro Yazz 👾</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Pantalla de inicio -->
+  <div id="startScreen">
+    <h1 class="logo">🚀 Astro Yazz 🚀</h1>
+    <button id="startBtn">Start Game</button>
+  </div>
+
+  <!-- Título principal (visible durante el juego) -->
+  <h1 class="title">🚀 Astro Yazz 🚀</h1>
+  
+  <!-- HUD retro -->
+  <div id="hud" class="hud">
+    <span id="score">Puntos: 0</span>
+    <span id="highScore">High Score: 0</span>
+    <span id="level">Nivel: 1</span>
+    <span id="lives">Vidas: 3</span>
+  </div>
+  
+  <!-- Canvas del juego -->
+  <canvas id="gameCanvas" width="900" height="600"></canvas>
+  
+  <!-- Botón de reinicio -->
+  <button onclick="restartGame()">Reiniciar</button>
+  
+  <!-- Script principal -->
+  <script src="script.js"></script>
+  
+  <!-- Script para iniciar juego desde pantalla de inicio -->
+  <script>
+    document.getElementById("startBtn").addEventListener("click", () => {
+      document.getElementById("startScreen").style.display = "none";
+      // Iniciar juego
+      createEnemies(level);
+      createStars();
+      update();
+    });
+  </script>
+</body>
+</html>

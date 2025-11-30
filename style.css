@@ -1,0 +1,161 @@
+/* Fuente retro opcional: Press Start 2P (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #000011, #111133);
+  color: #fff;
+  font-family: 'Press Start 2P', cursive;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Título principal */
+.title {
+  margin: 20px;
+  font-size: 18px;
+  color: #ffcc00;
+  text-shadow: 2px 2px #ff0066;
+  animation: glow 2s infinite alternate;
+}
+
+/* Animación de brillo retro */
+@keyframes glow {
+  from { text-shadow: 2px 2px #ff0066; }
+  to { text-shadow: 2px 2px #00ffff; }
+}
+
+/* Canvas del juego */
+canvas {
+  border: 4px solid #ffcc00;
+  background: #000;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 0 20px #00ffff, 0 0 40px #ff0066;
+}
+
+/* HUD retro (puntuación) */
+.hud {
+  position: relative;   /* ya no absoluto */
+  margin: 10px auto;    /* centrado debajo del título */
+  display: inline-block;
+  color: #00ffff;
+  font-size: 14px;
+  text-shadow: 1px 1px #000;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+  border: 2px solid #ffcc00;
+  border-radius: 6px;
+}
+
+/* Animaciones retro para HUD */
+.flash {
+  color: #ffcc00;
+  animation: blink 0.5s alternate 3;
+}
+.flashGreen {
+  color: #00ff00;
+  animation: blink 0.5s alternate 3;
+}
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+
+/* Botón de reinicio */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #ff0066;
+  border: none;
+  color: #fff;
+  font-family: 'Press Start 2P', cursive;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ffcc00;
+  transition: background 0.3s, transform 0.2s;
+}
+button:hover {
+  background: #00ffff;
+  color: #000;
+  transform: scale(1.1);
+}
+
+/* Mensajes retro en pantalla (Game Over, Nivel Completado) */
+canvas::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  color: #ffcc00;
+  text-shadow: 2px 2px #000;
+  pointer-events: none;
+}
+
+/* Animación de estrellas (fondo dinámico) */
+@keyframes starTwinkle {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: starTwinkle 2s infinite;
+}
+
+/* 🌌 Nebulosas y planetas en niveles altos */
+.nebula {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(128,0,255,0.3), rgba(0,0,0,0));
+  border-radius: 50%;
+  pointer-events: none;
+}
+.planet {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: #3344aa;
+  border-radius: 50%;
+  box-shadow: inset -10px -10px 30px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+/* 🎬 Pantalla de inicio */
+#startScreen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at center, #220033, #000);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.logo {
+  font-size: 48px;
+  color: #ffcc00;
+  text-shadow: 3px 3px #9900ff;
+  margin-bottom: 40px;
+}
+#startBtn {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  padding: 12px 24px;
+  background: #000;
+  color: #fff;
+  border: 3px solid #ffcc00;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#startBtn:hover {
+  background: #ff0066;
+  color: #000;
+  border-color: #fff;
+}
